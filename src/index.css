@@ -1,0 +1,182 @@
+@import '@fontsource-variable/instrument-sans';
+@import 'tailwindcss';
+
+/* ==========================================================================
+   DESIGN TOKENS  (Tailwind v4 CSS-first config)
+   Every token below becomes a utility: bg-ink, text-soft, text-display,
+   px-gutter, py-section, max-w-page, ease-cinematic ...
+   ========================================================================== */
+@theme {
+  /* --- Colour ---------------------------------------------------------- */
+  --color-ink: #050505; /* page background */
+  --color-surface: #0f0f0f; /* image placeholders while loading */
+  --color-paper: #ffffff; /* primary text */
+  --color-soft: #999999; /* secondary text, metadata (7.1:1 on ink) */
+  --color-muted: #666666; /* decorative / large text only (3.5:1 on ink) */
+  --color-line: rgb(255 255 255 / 0.15); /* borders and hairlines */
+
+  /* --- Typeface -------------------------------------------------------- */
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* --- Type scale (fluid, 375px -> 1440px viewport) -------------------- */
+  --text-display: clamp(3rem, 0.89rem + 9.01vw, 9rem);
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: -0.045em;
+  --text-display--font-weight: 400;
+
+  /* Oversized hero statement, stacked one word per line.
+     hero: mobile, sized so the longest word (CAPTURING) fits the screen.
+     hero-wide: tablet and up; also capped by viewport height so short screens stay balanced. */
+  --text-hero: clamp(2.75rem, 15vw, 6rem);
+  --text-hero--line-height: 0.88;
+  --text-hero--letter-spacing: -0.05em;
+  --text-hero--font-weight: 400;
+
+  --text-hero-wide: clamp(3rem, min(9.5vw, 17dvh), 11rem);
+  --text-hero-wide--line-height: 0.88;
+  --text-hero-wide--letter-spacing: -0.05em;
+  --text-hero-wide--font-weight: 400;
+
+  /* Large pull-quote, set a few words per line. */
+  --text-statement: clamp(2rem, 0.9rem + 6.6vw, 7.5rem);
+  --text-statement--line-height: 0.98;
+  --text-statement--letter-spacing: -0.04em;
+  --text-statement--font-weight: 400;
+
+  /* The email address: large, but sized so a full address still fits on one line on desktop. */
+  --text-email: clamp(1.375rem, 0.4rem + 4.6vw, 4.5rem);
+  --text-email--line-height: 1.08;
+  --text-email--letter-spacing: -0.03em;
+  --text-email--font-weight: 400;
+
+  --text-headline: clamp(2rem, 0.94rem + 4.51vw, 5rem);
+  --text-headline--line-height: 1;
+  --text-headline--letter-spacing: -0.035em;
+  --text-headline--font-weight: 400;
+
+  --text-title: clamp(1.375rem, 1.07rem + 1.31vw, 2.25rem);
+  --text-title--line-height: 1.15;
+  --text-title--letter-spacing: -0.02em;
+  --text-title--font-weight: 400;
+
+  --text-lead: clamp(1.125rem, 1.04rem + 0.38vw, 1.375rem);
+  --text-lead--line-height: 1.5;
+  --text-lead--letter-spacing: -0.01em;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.55;
+
+  /* Metadata. Pair with `uppercase` (the Label component does). */
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.3;
+  --text-label--letter-spacing: 0.14em;
+  --text-label--font-weight: 500;
+
+  /* --- Layout ---------------------------------------------------------- */
+  --container-page: 96rem; /* max content width: 1536px */
+  --spacing-gutter: clamp(1.25rem, 0.8rem + 1.9vw, 3rem); /* 20px -> 48px */
+  --spacing-section: clamp(6rem, 3rem + 12vw, 12rem); /* 96px -> 192px */
+  --spacing-block: clamp(2.5rem, 1.5rem + 4vw, 5rem); /* gap inside a section */
+  --spacing-header: 4.5rem; /* fixed navigation height */
+
+  /* --- Breakpoints ------------------------------------------------------
+     default: mobile (<768)   md: tablet (768+)   lg: desktop (1024+)
+     3xl: large screens (1920+)                                          */
+  --breakpoint-3xl: 120rem;
+
+  /* --- Motion (mirrored in src/lib/motion.ts) -------------------------- */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ink);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--spacing-header);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Tailwind v4 defaults borders to currentColor; use the hairline token. */
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-line);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  img,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* Balanced line breaks for large type, readable measure for prose. */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-paper);
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   UTILITIES
+   ========================================================================== */
+
+/* Hides the scrollbar but keeps the element scrollable (touch, wheel, keyboard, arrows). */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Inset for a full-width scroller so its first item lines up with the page container,
+   while the scroller itself can still run edge to edge. */
+@utility rail-inset {
+  --rail-inset: max(var(--spacing-gutter), calc((100% - var(--container-page)) / 2 + var(--spacing-gutter)));
+  padding-inline: var(--rail-inset);
+  scroll-padding-inline: var(--rail-inset);
+}

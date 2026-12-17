@@ -1,0 +1,5 @@
+export { About } from './About'
+export { Contact } from './Contact'
+export { Hero } from './Hero'
+export { Photography } from './Photography'
+export { Videography } from './Videography'
